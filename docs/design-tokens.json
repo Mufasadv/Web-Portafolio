@@ -1,0 +1,19 @@
+{
+  "colors": {
+    "background": "#0A0A0A",
+    "surface": "#1A1A1A",
+    "primary": "#85CED1",
+    "text": "#F9FAFB",
+    "text_muted": "#9CA3AF"
+  },
+  "typography": {
+    "font_family": "Inter, sans-serif",
+    "headings": "font-bold tracking-tight",
+    "body": "font-normal leading-relaxed"
+  },
+  "animations": {
+    "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "button_scale": 0.97,
+    "ui_duration": 200
+  }
+}
