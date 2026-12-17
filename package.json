@@ -2,6 +2,8 @@
   "name": "web-portafolio-matias",
   "version": "0.1.0",
   "private": true,
+  "author": "Matias Castro",
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

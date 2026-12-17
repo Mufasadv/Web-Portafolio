@@ -6,7 +6,8 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://matias-castro.vercel.app",
   ogImage: "/profile.jpg",
   links: {
-    github: "https://github.com/", // Reemplaza con tu perfil de GitHub
-    linkedin: "https://linkedin.com/in/", // Reemplaza con tu perfil de LinkedIn
+    github: "https://github.com/Mufasadv",
+    linkedin:
+      "https://www.linkedin.com/in/matias-alejandro-castro-hormazabal-b33085160/",
   },
 };
