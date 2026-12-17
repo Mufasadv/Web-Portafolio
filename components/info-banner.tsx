@@ -1,23 +1,17 @@
 "use client";
 import { useState, useEffect } from "react";
 import { X, TrendingUp, DollarSign, Cpu, Palette, Globe, Clock, Banknote } from "lucide-react";
+import type { Dictionary } from "@/lib/i18n/types";
 
-const staticFacts = [
-  {
-    icon: Palette,
-    text: "Sabías que el color de este sitio es el Color del Año 2027: Aqua Splash (Pantone 14-4812).",
-  },
-  {
-    icon: Cpu,
-    text: "Este sitio está construido con Next.js 16, React 19 y Tailwind CSS 4, con asistencia de un agente de IA.",
-  },
-  {
-    icon: Globe,
-    text: "Dato Comercio: La integración de e-commerce permite a las empresas sincronizar inventarios en tiempo real.",
-  },
-];
+const factIcons = [Palette, Cpu, Globe];
 
-export const InfoBanner = () => {
+export const InfoBanner = ({
+  banner,
+  locale,
+}: {
+  banner: Dictionary["banner"];
+  locale: string;
+}) => {
   const [isVisible, setIsVisible] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [uf, setUf] = useState<string | null>(null);
@@ -29,7 +23,7 @@ export const InfoBanner = () => {
   useEffect(() => {
     const updateTime = () => {
       setTime(
-        new Intl.DateTimeFormat("es-CL", {
+        new Intl.DateTimeFormat(locale, {
           timeZone: "America/Santiago",
           hour: "2-digit",
           minute: "2-digit",
@@ -41,28 +35,28 @@ export const InfoBanner = () => {
     updateTime();
     const interval = setInterval(updateTime, 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [locale]);
 
   // Obtener indicadores económicos reales desde mindicador.cl
   useEffect(() => {
     fetch("https://mindicador.cl/api")
       .then((res) => res.json())
       .then((data) => {
-        if (data.uf) setUf(data.uf.valor.toLocaleString("es-CL"));
-        if (data.dolar) setDolar(data.dolar.valor.toLocaleString("es-CL"));
-        if (data.euro) setEuro(data.euro.valor.toLocaleString("es-CL"));
+        if (data.uf) setUf(data.uf.valor.toLocaleString(locale));
+        if (data.dolar) setDolar(data.dolar.valor.toLocaleString(locale));
+        if (data.euro) setEuro(data.euro.valor.toLocaleString(locale));
       })
       .catch(() => {
         // Si la API falla, se muestran solo los datos estáticos
       });
-  }, []);
+  }, [locale]);
 
   const allFacts = [
-    { icon: Clock, text: `Hora actual en Chile: ${time}` },
-    ...staticFacts,
-    ...(uf ? [{ icon: TrendingUp, text: `UF hoy: $${uf} (Fuente: mindicador.cl)` }] : []),
-    ...(dolar ? [{ icon: DollarSign, text: `Dólar hoy: $${dolar} (Fuente: mindicador.cl)` }] : []),
-    ...(euro ? [{ icon: Banknote, text: `Euro hoy: $${euro} (Fuente: mindicador.cl)` }] : []),
+    { icon: Clock, text: `${banner.timeLabel}: ${time}` },
+    ...banner.facts.map((text, i) => ({ icon: factIcons[i] ?? Globe, text })),
+    ...(uf ? [{ icon: TrendingUp, text: `${banner.ufLabel}: $${uf} (${banner.source})` }] : []),
+    ...(dolar ? [{ icon: DollarSign, text: `${banner.dollarLabel}: $${dolar} (${banner.source})` }] : []),
+    ...(euro ? [{ icon: Banknote, text: `${banner.euroLabel}: $${euro} (${banner.source})` }] : []),
   ];
 
   useEffect(() => {
@@ -94,7 +88,7 @@ export const InfoBanner = () => {
         <button
           onClick={() => setIsVisible(false)}
           className="text-gray-500 hover:text-white transition-colors shrink-0"
-          aria-label="Cerrar banner"
+          aria-label={banner.close}
         >
           <X className="h-4 w-4" />
         </button>
