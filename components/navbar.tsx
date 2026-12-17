@@ -17,7 +17,7 @@ export const Navbar = async () => {
       <div className="mx-auto max-w-5xl px-6 h-16 flex items-center justify-between gap-4">
         <a
           href={`/${locale}`}
-          className="text-2xl tracking-wide text-white font-bold hover:text-accent transition-colors"
+          className="text-xl md:text-2xl whitespace-nowrap tracking-wide text-white font-bold hover:text-accent transition-colors"
           style={{ fontFamily: "var(--font-raverist)" }}
         >
           Matias Castro
