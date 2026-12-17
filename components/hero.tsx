@@ -1,6 +1,9 @@
 import Image from 'next/image';
+import { getDictionary } from '@/lib/i18n/get-dictionary';
 
-export const Hero = () => {
+export const Hero = async () => {
+  const dict = await getDictionary();
+
   return (
     <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-black px-6 py-24">
       {/* Background Gradient */}
@@ -9,12 +12,11 @@ export const Hero = () => {
       <div className="z-10 max-w-5xl w-full grid gap-12 md:grid-cols-2 items-center animate-hero-in">
         <div className="text-center md:text-left">
           <h1 className="mb-6 text-4xl font-bold tracking-tight text-white md:text-5xl lg:text-6xl">
-            Ingeniero en Computación | <span className="text-accent">Especialista en Integraciones API-REST</span>
+            {dict.hero.title} <span className="text-accent">{dict.hero.titleAccent}</span>
           </h1>
           
           <p className="mb-10 text-lg text-gray-400 md:text-xl">
-            Conectando ecosistemas de e-commerce con infraestructura robusta y escalable. 
-            Experto en Node.js, automatización de flujos de datos y gestión de bases de datos críticas.
+            {dict.hero.description}
           </p>
 
           <div className="flex flex-col gap-4 sm:flex-row justify-center md:justify-start">
@@ -22,13 +24,13 @@ export const Hero = () => {
               href="#experiencia"
               className="inline-flex items-center justify-center rounded-md px-6 py-3 text-base font-medium transition-all duration-200 hover:scale-[1.02] active:scale-[0.97] bg-accent text-black hover:bg-accent-hover"
             >
-              Ver Experiencia
+              {dict.hero.ctaExperience}
             </a>
             <a
               href="#contacto"
               className="inline-flex items-center justify-center rounded-md px-6 py-3 text-base font-medium transition-all duration-200 hover:scale-[1.02] active:scale-[0.97] border border-accent text-accent hover:bg-accent hover:text-black"
             >
-              Contactar
+              {dict.hero.ctaContact}
             </a>
           </div>
         </div>
@@ -40,7 +42,7 @@ export const Hero = () => {
           {/* Image with soft fade mask */}
           <Image
             src="/profile.jpg"
-            alt="Matias Castro"
+            alt={dict.hero.imageAlt}
             width={400}
             height={600}
             className="relative z-10 w-full h-auto object-contain [mask-image:radial-gradient(ellipse_at_center,black_50%,transparent_80%)]"
