@@ -148,8 +148,6 @@ The project deploys on Vercel. Import the repository, keep the default build set
 
 ### Contact
 
-- Email: [pumpfiesta15@gmail.com](mailto:pumpfiesta15@gmail.com)
-- WhatsApp: [+56 9 6139 6907](https://wa.me/56961396907)
 - LinkedIn: [matias-alejandro-castro-hormazabal](https://www.linkedin.com/in/matias-alejandro-castro-hormazabal-b33085160/)
 
 ### License
@@ -284,8 +282,6 @@ El proyecto se despliega en Vercel. Importa el repositorio, mantén la configura
 
 ### Contacto
 
-- Correo: [pumpfiesta15@gmail.com](mailto:pumpfiesta15@gmail.com)
-- WhatsApp: [+56 9 6139 6907](https://wa.me/56961396907)
 - LinkedIn: [matias-alejandro-castro-hormazabal](https://www.linkedin.com/in/matias-alejandro-castro-hormazabal-b33085160/)
 
 ### Licencia
